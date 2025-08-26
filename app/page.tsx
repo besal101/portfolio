@@ -26,7 +26,7 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           <CommandChips onCommandClick={handleCommandClick} />
 
-          <Terminal ref={terminalRef} onCommandExecute={handleCommandClick} />
+          <Terminal ref={terminalRef} />
 
           {/* Footer help */}
           <div className="mt-4 flex items-center justify-between text-[11px] text-white/50 translate-y-1 transition-all duration-700 animate-fade-in-delay">

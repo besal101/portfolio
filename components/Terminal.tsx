@@ -138,11 +138,6 @@ const Terminal = forwardRef<TerminalRef, TerminalProps>(
       }
 
       switch (e.key) {
-        case "Enter":
-          e.preventDefault();
-          handleSubmit();
-          break;
-
         case "ArrowUp":
           e.preventDefault();
           if (history.length > 0) {
