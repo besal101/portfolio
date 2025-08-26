@@ -1,20 +1,20 @@
 "use client";
 
-import {
-  useState,
-  useRef,
-  useEffect,
-  forwardRef,
-  useImperativeHandle,
-} from "react";
-import { Server, ArrowUp, CornerDownLeft, Zap } from "lucide-react";
-import { useTerminal } from "../hooks/useTerminal";
-import TerminalOutput from "./TerminalOutput";
-import SnakeGame from "./SnakeGame";
-import TetrisGame from "./TetrisGame";
-import GameSelector from "./GameSelector";
 import KeyboardManager from "@/lib/keyboardManager";
 import { findCommandMatch } from "@/lib/terminalHelpers";
+import { ArrowUp, CornerDownLeft, Server, Zap } from "lucide-react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
+import { useTerminal } from "../hooks/useTerminal";
+import GameSelector from "./GameSelector";
+import SnakeGame from "./SnakeGame";
+import TerminalOutput from "./TerminalOutput";
+import TetrisGame from "./TetrisGame";
 
 interface TerminalProps {
   onCommandExecute?: (command: string) => void;

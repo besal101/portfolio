@@ -1,15 +1,15 @@
 "use client";
 
 import {
-  Command,
-  Search,
+  Bot,
   Briefcase,
   Code2,
-  Rocket,
+  Command,
+  Gamepad2,
   GraduationCap,
   Mail,
-  Bot,
-  Gamepad2,
+  Rocket,
+  Search,
 } from "lucide-react";
 
 interface CommandChipsProps {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun, Terminal, FileText } from "lucide-react";
+import { FileText, Moon, Sun, Terminal } from "lucide-react";
 import { COMMAND_DATA } from "../lib/constants";
 
 import { useTheme } from "next-themes";

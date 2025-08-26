@@ -47,48 +47,108 @@ const WebGLBackground: React.FC = () => {
       }
     `;
 
-    // Fragment shader
+    // Fragment shader - elegant geometric background
     const fragmentShaderSource = `
       precision mediump float;
       uniform vec2 u_res;
       uniform float u_time;
 
-      float hash(vec2 p) {
+      // Simple hash function
+      float hash21(vec2 p) {
         return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
       }
 
+      // Smooth noise
       float noise(vec2 p) {
         vec2 i = floor(p);
         vec2 f = fract(p);
-        float a = hash(i);
-        float b = hash(i + vec2(1.0, 0.0));
-        float c = hash(i + vec2(0.0, 1.0));
-        float d = hash(i + vec2(1.0, 1.0));
         vec2 u = f * f * (3.0 - 2.0 * f);
-        return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+        
+        return mix(
+          mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+          mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      // Subtle geometric patterns
+      float geometricPattern(vec2 uv, float time) {
+        vec2 gv = fract(uv * 8.0) - 0.5;
+        vec2 id = floor(uv * 8.0);
+        
+        float d = length(gv);
+        float m = smoothstep(0.3, 0.25, d);
+        
+        // Add subtle animation based on cell ID
+        float seed = hash21(id);
+        float pulse = sin(time * 2.0 + seed * 6.28) * 0.5 + 0.5;
+        m *= smoothstep(0.6, 1.0, pulse);
+        
+        return m * 0.1;
+      }
+
+      // Flowing lines
+      float flowingLines(vec2 uv, float time) {
+        float lines = 0.0;
+        
+        // Horizontal flowing lines
+        for(int i = 0; i < 3; i++) {
+          float y = sin(uv.x * 2.0 + time * 0.8 + float(i) * 2.0) * 0.1;
+          float line = smoothstep(0.02, 0.0, abs(uv.y + y - (float(i) - 1.0) * 0.3));
+          lines += line * (0.5 + sin(time + float(i)) * 0.2);
+        }
+        
+        return lines * 0.08;
       }
 
       void main() {
         vec2 uv = gl_FragCoord.xy / u_res.xy;
-        uv -= 0.5;
-        uv.x *= u_res.x / u_res.y;
+        vec2 centered_uv = (uv - 0.5) * 2.0;
+        centered_uv.x *= u_res.x / u_res.y;
 
-        float t = u_time * 0.05;
-        float n1 = noise(uv * 2.8 + vec2(t * 0.7, -t * 0.5));
-        float n2 = noise(uv * 4.5 + vec2(-t * 0.3, t * 0.6));
-        float v = smoothstep(0.2, 0.95, (n1 * 0.65 + n2 * 0.35));
+        float time = u_time * 0.3;
+        
+        // Base gradient background
+        vec3 color1 = vec3(0.05, 0.08, 0.12);  // Deep blue-black
+        vec3 color2 = vec3(0.02, 0.04, 0.08);  // Darker blue-black
+        vec3 base_color = mix(color1, color2, uv.y);
+        
+        // Add subtle noise texture
+        float subtle_noise = noise(uv * 20.0 + time * 0.1) * 0.02;
+        base_color += subtle_noise;
 
-        vec3 base = vec3(0.03, 0.04, 0.06);
-        vec3 tintA = vec3(0.10, 0.80, 0.60);
-        vec3 tintB = vec3(0.20, 0.45, 0.95);
-        vec3 col = mix(base, base + 0.15 * tintA, v);
-        col = mix(col, base + 0.10 * tintB, smoothstep(0.4, 1.0, n2));
+        // Elegant color accents
+        vec3 accent1 = vec3(0.2, 0.8, 0.9);   // Soft cyan
+        vec3 accent2 = vec3(0.6, 0.4, 0.9);   // Soft purple
+        vec3 accent3 = vec3(0.3, 0.9, 0.6);   // Soft green
+
+        // Add geometric patterns
+        float geom = geometricPattern(centered_uv * 0.5, time);
+        vec3 geom_color = accent1 * geom;
+
+        // Add flowing lines
+        float lines = flowingLines(centered_uv, time);
+        vec3 line_color = mix(accent2, accent3, sin(time) * 0.5 + 0.5) * lines;
+
+        // Subtle orbital motion
+        vec2 orbit_center = vec2(sin(time * 0.4) * 0.3, cos(time * 0.6) * 0.2);
+        float orbit_dist = length(centered_uv - orbit_center);
+        float orbit = smoothstep(0.8, 0.4, orbit_dist) * 0.03;
+        vec3 orbit_color = accent1 * orbit;
+
+        // Combine all elements
+        vec3 final_color = base_color + geom_color + line_color + orbit_color;
 
         // Soft vignette
-        float r = length(uv);
-        col *= smoothstep(1.2, 0.2, r);
+        float vignette = 1.0 - length(centered_uv * 0.4);
+        vignette = smoothstep(0.0, 1.0, vignette);
+        final_color *= vignette;
 
-        gl_FragColor = vec4(col, 1.0);
+        // Subtle brightness variation
+        float brightness = 0.9 + sin(time * 1.2) * 0.05;
+        final_color *= brightness;
+
+        gl_FragColor = vec4(final_color, 1.0);
       }
     `;
 
@@ -186,10 +246,12 @@ const WebGLBackground: React.FC = () => {
 
   return (
     <div className="fixed inset-0 -z-10 pointer-events-none">
-      <canvas ref={canvasRef} className="w-full h-full opacity-70" />
-      {/* Gradient overlays */}
-      <div className="absolute inset-0 bg-[radial-gradient(60%_40%_at_50%_0%,rgba(16,185,129,0.08),transparent_60%),radial-gradient(50%_50%_at_110%_10%,rgba(59,130,246,0.07),transparent_55%),radial-gradient(40%_55%_at_-10%_20%,rgba(236,72,153,0.06),transparent_60%)]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-zinc-950/20 to-zinc-950" />
+      <canvas ref={canvasRef} className="w-full h-full opacity-90" />
+      {/* Subtle professional overlays */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(51,153,255,0.03),transparent_50%),radial-gradient(circle_at_80%_80%,rgba(153,102,255,0.02),transparent_50%)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-zinc-950/20 to-zinc-950/60" />
+      {/* Soft center focus */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_center,transparent_0%,rgba(0,0,0,0.2)_100%)]" />
     </div>
   );
 };

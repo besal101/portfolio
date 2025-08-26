@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import KeyboardManager from "@/lib/keyboardManager";
+import { useEffect, useRef, useState } from "react";
 
 interface GameSelectorProps {
   onGameSelect: (game: "snake" | "tetris") => void;

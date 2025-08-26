@@ -1,13 +1,8 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { isActionKey, isMovementKey } from "@/lib/gameHelpers";
 import KeyboardManager from "@/lib/keyboardManager";
-import {
-  isMovementKey,
-  isActionKey,
-  canChangeDirection,
-  generateScoreMessage,
-} from "@/lib/gameHelpers";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface Position {
   x: number;

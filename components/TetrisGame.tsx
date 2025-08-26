@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
 import KeyboardManager from "@/lib/keyboardManager";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface TetrisGameProps {
   onGameEnd: (score: number) => void;

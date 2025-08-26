@@ -29,18 +29,14 @@ export default function HomePage() {
           <Terminal ref={terminalRef} onCommandExecute={handleCommandClick} />
 
           {/* Footer help */}
-          <div className="mt-4 flex items-center justify-between text-[11px] text-white/50 opacity-1 translate-y-1 transition-all duration-700 animate-fade-in-delay">
+          <div className="mt-4 flex items-center justify-between text-[11px] text-white/50 translate-y-1 transition-all duration-700 animate-fade-in-delay">
             <div className="flex items-center gap-2">
               <Info className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>
-                Commands: help, about, experience, education, skills, projects,
-                contact, social, resume, whoami, ls, clear, theme, snake
-                (arcade)
-              </span>
+              <span>Personal Portfolio by Bishal Khatri</span>
             </div>
             <div className="hidden sm:flex items-center gap-2">
               <Shield className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>All content © You</span>
+              <span>All content © Bishal Khatri</span>
             </div>
           </div>
         </div>
