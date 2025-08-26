@@ -190,7 +190,7 @@ const Terminal = forwardRef<TerminalRef, TerminalProps>(
             </div>
             <div className="ml-2 flex items-center gap-2 text-xs text-zinc-400">
               <Server className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>guest@portfolio:~</span>
+              <span>bishal@portfolio:~</span>
             </div>
           </div>
 
@@ -226,7 +226,7 @@ const Terminal = forwardRef<TerminalRef, TerminalProps>(
               <span className="text-emerald-400">experience</span>,{" "}
               <span className="text-emerald-400">skills</span>,{" "}
               <span className="text-emerald-400">projects</span>,{" "}
-              <span className="text-emerald-400">snake</span>.
+              <span className="text-emerald-400">games</span>.
             </pre>
           )}
 
@@ -259,7 +259,7 @@ const Terminal = forwardRef<TerminalRef, TerminalProps>(
               className="mt-3 flex items-center gap-2"
             >
               <div className="shrink-0 text-emerald-400">
-                <span className="text-emerald-400">guest@portfolio</span>
+                <span className="text-emerald-400">bishal@portfolio</span>
                 <span className="text-zinc-500">:</span>
                 <span className="text-sky-400">~</span>
                 <span className="text-zinc-500">$</span>

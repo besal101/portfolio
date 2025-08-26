@@ -14,7 +14,7 @@ export const TERMINAL_COMMANDS = [
   "ls",
   "clear",
   "theme",
-  "snake",
+  "games",
 ] as const;
 
 export type TerminalCommand = (typeof TERMINAL_COMMANDS)[number];

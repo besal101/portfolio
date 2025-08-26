@@ -34,7 +34,7 @@ const TerminalOutput: React.FC<TerminalOutputProps> = ({ output }) => {
             style={delayStyle}
           >
             <div className="shrink-0 text-emerald-400">
-              guest@portfolio<span className="text-zinc-500">:</span>
+              bishal@portfolio<span className="text-zinc-500">:</span>
               <span className="text-sky-400">~</span>
               <span className="text-zinc-500">$</span>
             </div>

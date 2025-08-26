@@ -22,7 +22,7 @@ const COMMAND_BUTTONS = [
   { command: "experience", icon: Briefcase, label: "experience" },
   { command: "skills", icon: Code2, label: "skills" },
   { command: "projects", icon: Rocket, label: "projects" },
-  { command: "snake", icon: Gamepad2, label: "snake" },
+  { command: "games", icon: Gamepad2, label: "games" },
   { command: "tetris", icon: Gamepad2, label: "tetris" },
   { command: "education", icon: GraduationCap, label: "education" },
   { command: "contact", icon: Mail, label: "contact" },

@@ -54,7 +54,7 @@ export const useTerminal = () => {
       ["contact", "Email and availability."],
       ["social", "Profiles and links."],
       ["resume", "Open my resume."],
-      ["snake", "Open terminal arcade (Snake, Tetris)."],
+      ["games", "Open terminal arcade (Snake, Tetris)."],
       ["whoami", "Fun little identity check."],
       ["ls", "List top-level sections."],
       ["theme [dark|light]", "Switch theme."],
@@ -140,6 +140,25 @@ export const useTerminal = () => {
       {
         type: "output",
         content: "  • Honors: Dean's List, Programming Contest Team",
+        className: "text-zinc-500",
+      },
+    ]);
+  }, [addOutput]);
+
+  const handleSudo = useCallback(() => {
+    addOutput([
+      { type: "output", content: "Sudo:", className: "text-zinc-400" },
+      { type: "divider", content: "" },
+      {
+        type: "output",
+        content:
+          '<span class="text-zinc-100">You are not authorized to access this command.</span>',
+        className: "text-zinc-300",
+      },
+      {
+        type: "output",
+        content:
+          "  • May be Bishal is open to hire. Hire him and he will tell you how to get root access. 🤣 🤣 🤣",
         className: "text-zinc-500",
       },
     ]);
@@ -277,7 +296,7 @@ export const useTerminal = () => {
       {
         type: "output",
         content:
-          "about  experience  education  skills  projects  contact  social  resume  help  clear  theme  snake",
+          "about  experience  education  skills  projects  contact  social  resume  help  clear  theme  games  sudo",
         className: "text-zinc-400",
       },
     ]);
@@ -319,13 +338,8 @@ export const useTerminal = () => {
     addOutput([
       {
         type: "output",
-        content: "Starting Terminal Arcade...",
+        content: "Starting Games Arcade...",
         className: "text-emerald-400",
-      },
-      {
-        type: "output",
-        content: "Loading game selector...",
-        className: "text-zinc-400",
       },
     ]);
 
@@ -467,8 +481,11 @@ export const useTerminal = () => {
         case "theme":
           handleTheme(args[0]);
           break;
-        case "snake":
+        case "games":
           handleSnake();
+          break;
+        case "sudo":
+          handleSudo();
           break;
         default:
           handleUnknownCommand(commandName);
@@ -490,6 +507,7 @@ export const useTerminal = () => {
       handleLs,
       handleTheme,
       handleSnake,
+      handleSudo,
       handleUnknownCommand,
     ]
   );

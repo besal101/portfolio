@@ -1,6 +1,6 @@
 # Terminal Portfolio
 
-A modern, interactive terminal-style portfolio built with Next.js 14, TypeScript, and Tailwind CSS. Features a fully functional terminal interface with animated WebGL background, command execution, theme switching, and built-in arcade games.
+A modern, interactive terminal-style portfolio built with Next.js 15, TypeScript, and Tailwind CSS. Features a fully functional terminal interface with animated WebGL background, command execution, theme switching, and built-in arcade games.
 
 ## Features
 

@@ -14,7 +14,8 @@ export const COMMANDS = [
   "ls",
   "clear",
   "theme",
-  "snake",
+  "games",
+  "sudo",
 ] as const;
 
 export const ALIASES = {
@@ -30,7 +31,7 @@ export const COMMAND_DATA: CommandData = {
     {
       name: "Pulseboard",
       tag: "Realtime analytics dashboard",
-      url: "#",
+      url: "https://pulseboard.azhark.com",
       code: "#",
       points: [
         "Streamed metrics with websockets; resilient offline caching.",
@@ -40,7 +41,7 @@ export const COMMAND_DATA: CommandData = {
     {
       name: "Atlas UI",
       tag: "Design system + docs",
-      url: "#",
+      url: "https://web620-end.azhark.com",
       code: "#",
       points: [
         "250+ accessible components with tokens and theming.",
@@ -50,7 +51,7 @@ export const COMMAND_DATA: CommandData = {
     {
       name: "EdgeNotes",
       tag: "Edge-first notes app",
-      url: "#",
+      url: "https://nextjs.web620-end.azhark.com",
       code: "#",
       points: [
         "Instant sync via CRDT; optimistic updates and undo/redo.",

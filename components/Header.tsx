@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Moon, Sun, Terminal } from "lucide-react";
+import { FileText, Moon, Sun, Terminal, Circle } from "lucide-react";
 import { COMMAND_DATA } from "../lib/constants";
 
 import { useTheme } from "next-themes";
@@ -18,43 +18,92 @@ const Header: React.FC = () => {
   };
 
   return (
-    <header className="w-full border-b border-zinc-800/80 backdrop-blur-xl bg-zinc-950/30 supports-[backdrop-filter]:bg-zinc-950/30 transition-all duration-700 animate-fade-in">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14">
-          <div className="flex items-center gap-3">
-            <div className="h-7 w-7 rounded-md bg-zinc-900/60 border border-zinc-800/80 ring-1 ring-white/5 flex items-center justify-center tracking-tight text-xs font-semibold text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
-              <span aria-hidden="true">TP</span>
+    <header className="relative w-full border-b border-white/[0.08] backdrop-blur-2xl bg-gradient-to-r from-zinc-950/40 via-zinc-950/60 to-zinc-950/40 supports-[backdrop-filter]:bg-gradient-to-r supports-[backdrop-filter]:from-zinc-950/40 supports-[backdrop-filter]:via-zinc-950/60 supports-[backdrop-filter]:to-zinc-950/40 transition-all duration-700 animate-fade-in">
+      {/* Subtle gradient line at top */}
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-16">
+          {/* Left side - Branding */}
+          <div className="flex items-center gap-4">
+            {/* Name badge with improved styling */}
+            <div className="relative group">
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-cyan-500/20 rounded-lg blur opacity-30 group-hover:opacity-50 transition duration-300" />
+
+              <span className="text-sm font-semibold bg-gradient-to-r from-white to-zinc-300  text-zinc-500 bg-clip-text  tracking-tight">
+                Bishal <span className="text-xs">Khatri</span>
+              </span>
             </div>
-            <div className="flex items-center gap-2 text-zinc-300">
-              <Terminal className="h-4 w-4" strokeWidth={1.5} />
-              <span className="text-sm font-medium">~/portfolio</span>
+
+            {/* Terminal path with enhanced styling */}
+            <div className="flex items-center gap-2.5 text-zinc-400 group">
+              <div className="relative">
+                <Terminal
+                  className="h-4 w-4 transition-colors group-hover:text-cyan-400"
+                  strokeWidth={1.5}
+                />
+                <div className="absolute -inset-1 bg-cyan-500/10 rounded blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+              <span className="text-sm font-mono font-medium tracking-wide group-hover:text-zinc-300 transition-colors">
+                ~/portfolio
+              </span>
+            </div>
+
+            {/* Status indicator */}
+            <div className="hidden md:flex items-center gap-2 text-xs text-zinc-500">
+              <div className="relative">
+                <Circle className="h-2 w-2 fill-emerald-400 text-emerald-400" />
+                <Circle className="absolute inset-0 h-2 w-2 fill-emerald-400 text-emerald-400 animate-ping opacity-30" />
+              </div>
+              <span className="font-medium">Available</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Right side - Actions */}
+          <div className="flex items-center gap-2">
+            {/* Theme toggle button */}
             <button
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-              className="group inline-flex items-center gap-2 rounded-md border border-zinc-800/70 bg-zinc-900/30 backdrop-blur-md px-3 py-1.5 text-sm text-zinc-300 hover:text-white hover:border-zinc-700/80 hover:bg-zinc-900/50 transition-colors ring-1 ring-white/5"
+              className="relative group inline-flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-zinc-900/40 backdrop-blur-md px-4 py-2.5 text-sm text-zinc-300 hover:text-white hover:border-white/[0.12] hover:bg-zinc-900/60 transition-all duration-200 ring-1 ring-white/[0.02] hover:ring-white/[0.05]"
               aria-label="Toggle theme"
             >
-              {theme === "light" ? (
-                <Sun className="h-4 w-4" strokeWidth={1.5} />
-              ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.5} />
-              )}
-              <span className="hidden sm:inline">Theme</span>
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition duration-200 blur-sm" />
+              <div className="relative flex items-center gap-2.5">
+                {theme === "light" ? (
+                  <Sun
+                    className="h-4 w-4 transition-transform group-hover:rotate-12"
+                    strokeWidth={1.5}
+                  />
+                ) : (
+                  <Moon
+                    className="h-4 w-4 transition-transform group-hover:-rotate-12"
+                    strokeWidth={1.5}
+                  />
+                )}
+                <span className="hidden sm:inline font-medium">Theme</span>
+              </div>
             </button>
 
+            {/* Resume button */}
             <button
               onClick={handleResumeClick}
-              className="inline-flex items-center gap-2 rounded-md border border-emerald-700/30 bg-emerald-500/10 backdrop-blur-md px-3 py-1.5 text-sm text-emerald-400 hover:text-emerald-300 hover:border-emerald-700/50 hover:bg-emerald-500/15 transition-colors ring-1 ring-white/5"
+              className="relative group inline-flex items-center gap-2.5 rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 backdrop-blur-md px-4 py-2.5 text-sm text-emerald-400 hover:text-emerald-300 hover:border-emerald-500/30 hover:from-emerald-500/15 hover:to-cyan-500/15 transition-all duration-200 ring-1 ring-emerald-500/10 hover:ring-emerald-500/20"
             >
-              <FileText className="h-4 w-4" strokeWidth={1.5} />
-              <span className="hidden sm:inline">Resume</span>
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition duration-200 blur-sm" />
+              <div className="relative flex items-center gap-2.5">
+                <FileText
+                  className="h-4 w-4 transition-transform group-hover:scale-105"
+                  strokeWidth={1.5}
+                />
+                <span className="hidden sm:inline font-medium">Resume</span>
+              </div>
             </button>
           </div>
         </div>
       </div>
+
+      {/* Bottom gradient line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
     </header>
   );
 };
